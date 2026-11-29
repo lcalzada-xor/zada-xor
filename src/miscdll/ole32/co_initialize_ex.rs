@@ -2,7 +2,8 @@ use crate::nt::types::*;
 use crate::techniques::evasion::dinamic_api_resolution::get_ole32_base;
 use crate::techniques::evasion::execution::user_mode_call::user_mode_call_with_spoof;
 
-//https://learn.microsoft.com/es-es/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex
+// Documentación oficial:
+// https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex
 
 // Códigos de éxito (bit 31 = 0 -> positivos)
 pub const S_OK: HRESULT = 0x00000000;
@@ -13,6 +14,12 @@ pub const E_UNEXPECTED: HRESULT = 0x8000FFFFu32 as i32;
 pub const E_INVALIDARG: HRESULT = 0x80070057u32 as i32;
 pub const E_OUTOFMEMORY: HRESULT = 0x8007000Eu32 as i32;
 pub const RPC_E_CHANGED_MODE: HRESULT = 0x80010106u32 as i32;
+
+// Flags de concurrencia para dwCoInit
+pub const COINIT_APARTMENTTHREADED: DWORD = 0x2;
+pub const COINIT_MULTITHREADED: DWORD = 0x0;
+pub const COINIT_DISABLE_OLE1DDE: DWORD = 0x4;
+pub const COINIT_SPEED_OVER_MEMORY: DWORD = 0x8;
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum ComInitStatus {
@@ -32,9 +39,12 @@ pub enum ComInitError {
     Other(HRESULT),
 }
 
-pub fn co_initialize_ex(pv_reserved: LPVOID, dw_co_init: DWORD) -> Result<ComInitStatus, ComInitError> {
-    // unique_hash("CoInitializeEx") = 0x2530a98
-    let api_hash = 0x2530a98; 
+// Inicializa la biblioteca COM para su uso por el hilo actual, si ya estaba inicializado devuelve S_FALSE, si ya estaba activo con otro modo devuelve RPC_E_CHANGED_MODE
+pub fn co_initialize_ex(
+    pv_reserved: LPVOID,                      // in_opt - reservado debe ser null
+    dw_co_init: DWORD,                        // in - modelo concurrencia y opciones
+) -> Result<ComInitStatus, ComInitError> {   // ret - estado inicialización o error
+    let api_hash = 0x4883e48b; // unique_hash("CoInitializeEx")
     let ole32_base = unsafe { 
         get_ole32_base().map_err(|_| ComInitError::Unexpected)? 
     };

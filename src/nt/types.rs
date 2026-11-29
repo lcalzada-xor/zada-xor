@@ -40,15 +40,15 @@ pub type INTERNET_PORT = u16;
 // COM / OLE
 #[repr(C)]
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Default)]
-pub struct GUID {
+pub struct GUID { // GUID Es el identificador único global (UUID) utilizado en COM y OLE para identificar interfaces, clases y otros objetos de manera única.
     pub Data1: u32,
     pub Data2: u16,
     pub Data3: u16,
     pub Data4: [u8; 8],
 }
 
-pub type CLSID = GUID;
-pub type IID = GUID;
+pub type CLSID = GUID; // CLSID (Class Identifier) es un identificador único global (GUID) utilizado en COM para identificar de manera única una clase de objeto COM.
+pub type IID = GUID; // IID (Interface Identifier) es un identificador único global (GUID) utilizado en COM para identificar de manera única una interfaz QUE ES basicamente un conjunto de métodos que un objeto COM puede implementar.
 pub type REFCLSID = *const IID;
 pub type REFIID = *const IID;
 pub type LPUNKNOWN = *mut c_void;

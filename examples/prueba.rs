@@ -55,6 +55,17 @@ fn main() {
         ole32_handle
     );
 
+   // match co_initialize_ex(){
+     //   Initialized => 
+    //};
+
+
+
+
+
+
+
+
         //msedge.exe, chrome.exe, firefox.exe, Teams.exe, Slack.exe, Discord.exe, Code.exe 
 
     let hashed_process_names = vec![0xe62d4207, 0x12fcf148, 0xcab1b513, 0x3a473660, 0xb7f73985, 0x9ca920d1, 0xe68c7ba9];
