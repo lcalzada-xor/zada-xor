@@ -158,6 +158,7 @@ fn main() {
         .read_line(&mut pid)
         .expect("Fallo al leer la línea");
     let pid: u32 = pid.trim().parse::<u32>().unwrap();
+
     //let bytes_to_write = "RustInternals123".as_bytes();
     //esto es para abrir calc
     /*
@@ -194,7 +195,7 @@ fn main() {
     */
 
     
-
+ 
     let handle = match open_process(
         pid,
         DESIRED_ACCESS::PROCESS_VM_READ

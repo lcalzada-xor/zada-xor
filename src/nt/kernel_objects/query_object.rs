@@ -182,7 +182,7 @@ pub fn query_object_size_solved(
     object_info_class: OBJECT_INFORMATION_CLASS,
 ) -> Result<Vec<u8>, String> {
 
-    let initial_size =  query_object_find_struct_size(handle, object_info_class)?;
+    let initial_size =  query_object_find_struct_size(handle, object_info_class)?; //la realidad es que esta funcion solo va a devolver el size de la cabecera del struct, por eso tenemos que iterar luego en loop amentando poco a poco el buffer hasta que quepa todo el strcut
 
 
     let mut current_size = initial_size;
@@ -232,10 +232,10 @@ fn align_up(addr: usize, align: usize) -> usize {
 //funcion necesaria para encontrar el index de un kernel obj en concreto
 
 pub fn query_kernel_object_index(name: &str) -> Result<u32, String> {
-    let bytes = query_object_size_solved(null_mut(), OBJECT_INFORMATION_CLASS::ObjectTypesInformation)
+    let bytes = query_object_size_solved(null_mut(), OBJECT_INFORMATION_CLASS::ObjectTypesInformation) //el handle es null por que estamos pidiendo info de todos los kernel objects, no de uno en particular
         .map_err(|e| format!("query_object_size_solved falló: {}", e))?;
 
-    let types_kernel_objects = bytes.as_ptr() as *const OBJECT_TYPES_INFORMATION;
+    let types_kernel_objects = bytes.as_ptr() as *const OBJECT_TYPES_INFORMATION; //casteamos los bytes a la struct
 
     unsafe {
         let number_of_types = (*types_kernel_objects).NumberOfTypes;
@@ -244,15 +244,7 @@ pub fn query_kernel_object_index(name: &str) -> Result<u32, String> {
         for i in 0..number_of_types {
             let entry = &*current_entry_ptr;
 
-            let type_name = if !entry.TypeName.Buffer.is_null() && entry.TypeName.Length > 0 {
-                let slice = core::slice::from_raw_parts(
-                    entry.TypeName.Buffer,
-                    (entry.TypeName.Length as usize) / 2,
-                );
-                String::from_utf16_lossy(slice)
-            } else {
-                String::new()
-            };
+            let type_name = entry.TypeName.to_string();
 
             if type_name.eq_ignore_ascii_case(name) {
                 let index = if entry.TypeIndex != 0 {

@@ -119,19 +119,19 @@ pub unsafe fn get_ole32_base() -> Result<*const u8, &'static str> {
 
 pub unsafe fn get_dll_base_by_hash(hash: u32) -> Result<*const u8, &'static str> {
     unsafe {
-        let peb = Peb::new().unwrap();
-        let ldr_ptr = peb.ldr();
+        let peb = Peb::new().unwrap(); //obtenemos la direccion del peb del proc
+        let ldr_ptr = peb.ldr(); //cogemos ldr dentro del peb
 
-        let head = ListEntry::new(ldr_ptr.add(IN_LOAD_ORDER_MODULE_LIST));
+        let head = ListEntry::new(ldr_ptr.add(IN_LOAD_ORDER_MODULE_LIST)); //nos movemos a in_load_order_module_list, que es una lista doblemente enlazada de modulos cargados
 
         for (_i, node) in head.iter().enumerate() {
             let entry_ptr = ListEntry::new(node).containing_record(ldr_off::IN_LOAD_ORDER_LINKS);
             let entry = LdrDataTableEntry::new(entry_ptr);
 
-            if unique_hash(
+            if unique_hash(  //si el hash del nombre del modulo coincide con el hash que nos pasan, devolvemos la base address de ese modulo
                 &entry
                     .base_dll_name()
-                    .expect("Full DLL name not found")
+                    .expect("DLL no encontrada")
                     .to_lowercase(),
             ) == hash
             {
@@ -139,7 +139,7 @@ pub unsafe fn get_dll_base_by_hash(hash: u32) -> Result<*const u8, &'static str>
             }
         }
 
-        Err("Module not found")
+        Err("DLL no encontrada")
     }
 }
 pub unsafe fn get_export_by_name(

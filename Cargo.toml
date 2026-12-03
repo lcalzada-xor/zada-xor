@@ -27,3 +27,7 @@ lto = true          # Habilita Link-Time Optimization. Analiza todo el programa 
 codegen-units = 1   # Reduce las unidades de generación a 1. Permite a LLVM optimizar de forma más global (a costa de compilar más lento)
 panic = "abort"     # Elimina la lógica de "unwinding" (desenrollado) para pánicos. Ahorra muchísimo espacio si no necesitas capturar pánicos
 strip = true        # Elimina automáticamente todos los símbolos e información de debug del binario resultante
+
+[[example]]
+name = "inyected_dll"
+crate-type = ["cdylib"]
