@@ -3,6 +3,12 @@ use crate::techniques::evasion::api_hashing::unique_hash;
 use crate::techniques::evasion::execution::user_mode_call::user_mode_call_with_spoof;
 use crate::techniques::evasion::dinamic_api_resolution::*;
 
+// Razones de llamada a DllMain (winnt.h)
+pub const DLL_PROCESS_DETACH: u32 = 0;
+pub const DLL_PROCESS_ATTACH: u32 = 1;
+pub const DLL_THREAD_ATTACH: u32 = 2;
+pub const DLL_THREAD_DETACH: u32 = 3;
+
 //https://ntdoc.m417z.com/ldrloaddll
 
 //implementar esta funcion para cargar una dll no es una buena practica en malware dado que genera mucha telemetria, lo suyo seria inyectar codigo a un proceso que ya tenga cargada la dll y asi no haces loadlibrary

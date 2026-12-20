@@ -31,3 +31,7 @@ strip = true        # Elimina automáticamente todos los símbolos e informació
 [[example]]
 name = "inyected_dll"
 crate-type = ["cdylib"]
+
+[[example]]
+name = "dynamic_dll_proxy"
+crate-type = ["cdylib"]

@@ -102,6 +102,21 @@ impl Peb {
         unsafe { read_ptr(self.ptr, self.offsets.process_parameters) }
     }
 
+    pub unsafe fn current_directory(&self) -> Option<String> {
+        let params = unsafe { self.process_parameters() };
+        if params.is_null() {
+            return None;
+        }
+
+        // _RTL_USER_PROCESS_PARAMETERS -> CurrentDirectory.DosPath (_UNICODE_STRING)
+        #[cfg(target_arch = "x86_64")]
+        const CURRENT_DIR_DOS_PATH_OFF: usize = 0x38;
+        #[cfg(target_arch = "x86")]
+        const CURRENT_DIR_DOS_PATH_OFF: usize = 0x24;
+
+        unsafe { read_unicode_string(params, CURRENT_DIR_DOS_PATH_OFF) }
+    }
+
     pub unsafe fn process_heap(&self) -> *const u8 {
         unsafe { read_ptr(self.ptr, self.offsets.process_heap) }
     }

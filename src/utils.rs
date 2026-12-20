@@ -62,3 +62,15 @@ impl UnicodeString {
 pub unsafe fn read_unicode_string(base: *const u8, offset: usize) -> Option<String> {
     UnicodeString::new(base, offset).map(|us| us.to_string())
 }
+
+pub fn pick_random_index(len: usize) -> usize {
+    // te pilla un indx aleatorio sin rand, lo que hace es usar un contador con el clock del procesador y se hace un xor con un numero primo grande y finalmente modulo para que se ajuste a la longitud del array
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    static COUNTER: AtomicUsize = AtomicUsize::new(0);
+    let c = COUNTER.fetch_add(1, Ordering::Relaxed);
+    #[cfg(target_arch = "x86_64")]
+    let entropy = unsafe { core::arch::x86_64::_rdtsc() } as usize;
+    #[cfg(not(target_arch = "x86_64"))]
+    let entropy = 0usize;
+    (entropy ^ c.wrapping_mul(0x9e37_79b9_7f4a_7c15)) % len
+}

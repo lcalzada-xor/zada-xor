@@ -1,5 +1,5 @@
 use crate::nt::types::*;
-use crate::techniques::evasion::dinamic_api_resolution::get_ole32_base;
+use crate::techniques::evasion::dinamic_api_resolution::get_combase_base;
 use crate::techniques::evasion::execution::user_mode_call::user_mode_call_with_spoof;
 
 // Documentación oficial:
@@ -46,7 +46,7 @@ pub fn co_initialize_ex(
 ) -> Result<ComInitStatus, ComInitError> {   // ret - estado inicialización o error
     let api_hash = 0x4883e48b; // unique_hash("CoInitializeEx")
     let ole32_base = unsafe { 
-        get_ole32_base().map_err(|_| ComInitError::Unexpected)? 
+        get_combase_base().map_err(|_| ComInitError::Unexpected)? 
     };
 
     let result = user_mode_call_with_spoof(

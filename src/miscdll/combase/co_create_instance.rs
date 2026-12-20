@@ -1,5 +1,5 @@
 use crate::nt::types::*;
-use crate::techniques::evasion::dinamic_api_resolution::get_ole32_base;
+use crate::techniques::evasion::dinamic_api_resolution::get_combase_base;
 use crate::techniques::evasion::execution::user_mode_call::user_mode_call_with_spoof;
 
 // Documentación oficial:
@@ -30,7 +30,7 @@ pub fn co_create_instance(
     ppv: *mut LPVOID,        // out - puntero donde recibir la interfaz
 ) -> Result<HRESULT, String> { // ret - hresult retornado o mensaje error
     let api_hash = 0x69c6aed5; // unique_hash("CoCreateInstance")
-    let ole32_base = unsafe { get_ole32_base().map_err(|e| e.to_string())? };
+    let ole32_base = unsafe { get_combase_base().map_err(|e| e.to_string())? };
 
     let status = user_mode_call_with_spoof(
         ole32_base,

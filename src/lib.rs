@@ -1,4 +1,5 @@
 pub mod cipher;
+pub mod com;
 pub mod miscdll;
 pub mod net;
 pub mod nt;

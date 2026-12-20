@@ -2,6 +2,7 @@
 #![allow(non_snake_case)]
 
 use std::ffi::c_void;
+use std::mem;
 
 pub type HANDLE = *mut c_void;
 pub type SIZE_T = usize;
@@ -52,6 +53,23 @@ pub type IID = GUID; // IID (Interface Identifier) es un identificador único gl
 pub type REFCLSID = *const IID;
 pub type REFIID = *const IID;
 pub type LPUNKNOWN = *mut c_void;
+
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct VARIANT {
+    pub vt: u16,
+    pub w_reserved1: u16,
+    pub w_reserved2: u16,
+    pub w_reserved3: u16,
+    pub data: [u64; 2], // Unión de 16 bytes (llVal, bstrVal, pdispVal, etc.)
+}
+
+impl VARIANT {
+    pub fn empty() -> Self {
+        // VT_EMPTY == 0; poner a cero toda la struct es seguro y estándar
+        unsafe { mem::zeroed() }
+    }
+}
 
 
 //ERRORES NT
@@ -142,6 +160,18 @@ macro_rules! unicode_string {
             Buffer: WSTR.as_ptr() as *mut u16,
         }
     }};
+}
+
+#[macro_export]
+macro_rules! unicode_string_dyn {
+    ($name:ident, $s:expr) => {
+        let mut __utf16_buf: Vec<u16> = $s.encode_utf16().chain(std::iter::once(0)).collect();
+        let $name = $crate::nt::types::UNICODE_STRING {
+            Length: ((__utf16_buf.len() - 1) * 2) as u16,
+            MaximumLength: (__utf16_buf.len() * 2) as u16,
+            Buffer: __utf16_buf.as_mut_ptr(),
+        };
+    };
 }
 /**
  * The GENERIC_MAPPING structure defines the mapping of generic access rights
