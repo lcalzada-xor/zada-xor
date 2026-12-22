@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 56 1290 724" width="1290" height="724">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #ffffff; stroke: #18181b; stroke-width: 1.4; }
+      .hdr { fill: #f4f4f5; stroke: #18181b; stroke-width: 1.4; }
+      .iface { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; font-size: 11px; font-weight: 700; fill: #18181b; }
+      .slot { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; fill: #71717a; }
+      .meth { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; fill: #18181b; }
+      .meth-ptr { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; fill: #18181b; }
+      .lbl { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; font-size: 9px; fill: #52525b; }
+      .ptr { fill: none; stroke: #18181b; stroke-width: 1.3; stroke-linejoin: round; }
+      .ptr-dash { fill: none; stroke: #52525b; stroke-width: 1.25; stroke-dasharray: 4 3; stroke-linejoin: round; }
+      .dot { fill: #18181b; }
+      .dot-dash { fill: #52525b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#18181b" />
+    </marker>
+    <marker id="arrow-dash" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="56" width="1290" height="724" />
+
+  <!-- Entry pointer -->
+  <text class="lbl" x="30" y="79">CoCreateInstance()</text>
+  <line class="ptr" x1="120" y1="82" x2="120" y2="95" marker-end="url(#arrow)" />
+
+  <!-- ==================== ROW 1: MAIN SPINE ==================== -->
+
+  <!-- 1. ITaskService -->
+  <g transform="translate(30,96)">
+    <rect class="box" width="180" height="84" rx="2" />
+    <rect class="hdr" width="180" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITaskService</text>
+    <text class="slot" x="10" y="39">[10]</text><text class="meth" x="40" y="39">Connect()</text>
+    <text class="slot" x="10" y="57">[7]</text><text class="meth-ptr" x="40" y="57">GetFolder("\\")</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- 2. ITaskFolder -->
+  <g transform="translate(250,96)">
+    <rect class="box" width="180" height="102" rx="2" />
+    <rect class="hdr" width="180" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITaskFolder</text>
+    <text class="slot" x="10" y="39">[8]</text><text class="meth" x="40" y="39">GetPath()</text>
+    <text class="slot" x="10" y="57">[14]</text><text class="meth-ptr" x="40" y="57">GetTasks()</text>
+    <text class="slot" x="10" y="75">[10]</text><text class="meth-ptr" x="40" y="75">GetFolders()</text>
+    <text class="slot" x="10" y="93">[2]</text><text class="meth" x="40" y="93">Release()</text>
+  </g>
+
+  <!-- 2b. ITaskFolderCollection (recursive branch) -->
+  <g transform="translate(250,232)">
+    <rect class="box" width="180" height="84" rx="2" />
+    <rect class="hdr" width="180" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITaskFolderCollection</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Count()</text>
+    <text class="slot" x="10" y="57">[8]</text><text class="meth-ptr" x="40" y="57">get_Item(i)</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- 3. IRegisteredTaskCollection -->
+  <g transform="translate(475,96)">
+    <rect class="box" width="210" height="84" rx="2" />
+    <rect class="hdr" width="210" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IRegisteredTaskCollection</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Count()</text>
+    <text class="slot" x="10" y="57">[8]</text><text class="meth-ptr" x="40" y="57">get_Item(i)</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- 4. IRegisteredTask -->
+  <g transform="translate(730,96)">
+    <rect class="box" width="200" height="156" rx="2" />
+    <rect class="hdr" width="200" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IRegisteredTask</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Name()</text>
+    <text class="slot" x="10" y="57">[8]</text><text class="meth" x="40" y="57">get_Path()</text>
+    <text class="slot" x="10" y="75">[9]</text><text class="meth" x="40" y="75">get_State()</text>
+    <text class="slot" x="10" y="93">[10]</text><text class="meth" x="40" y="93">get_Enabled()</text>
+    <text class="slot" x="10" y="111">[16]</text><text class="meth" x="40" y="111">get_LastTaskResult()</text>
+    <text class="slot" x="10" y="129">[19]</text><text class="meth-ptr" x="40" y="129">get_Definition()</text>
+    <text class="slot" x="10" y="147">[2]</text><text class="meth" x="40" y="147">Release()</text>
+  </g>
+
+  <!-- 5. ITaskDefinition -->
+  <g transform="translate(975,96)">
+    <rect class="box" width="220" height="138" rx="2" />
+    <rect class="hdr" width="220" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITaskDefinition</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth-ptr" x="40" y="39">get_RegistrationInfo()</text>
+    <text class="slot" x="10" y="57">[9]</text><text class="meth-ptr" x="40" y="57">get_Triggers()</text>
+    <text class="slot" x="10" y="75">[11]</text><text class="meth-ptr" x="40" y="75">get_Settings()</text>
+    <text class="slot" x="10" y="93">[15]</text><text class="meth-ptr" x="40" y="93">get_Principal()</text>
+    <text class="slot" x="10" y="111">[17]</text><text class="meth-ptr" x="40" y="111">get_Actions()</text>
+    <text class="slot" x="10" y="129">[2]</text><text class="meth" x="40" y="129">Release()</text>
+  </g>
+
+  <!-- ==================== ROW 1 POINTERS ==================== -->
+
+  <!-- ITaskService[7] -> ITaskFolder -->
+  <circle class="dot" cx="210" cy="149" r="2.2" />
+  <line class="ptr" x1="210" y1="149" x2="249" y2="149" marker-end="url(#arrow)" />
+
+  <!-- ITaskFolder[14] -> IRegisteredTaskCollection -->
+  <circle class="dot" cx="430" cy="149" r="2.2" />
+  <line class="ptr" x1="430" y1="149" x2="474" y2="149" marker-end="url(#arrow)" />
+
+  <!-- ITaskFolder[10] -> ITaskFolderCollection -->
+  <circle class="dot" cx="430" cy="167" r="2.2" />
+  <polyline class="ptr" points="430,167 452,167 452,244 431,244" marker-end="url(#arrow)" />
+
+  <!-- ITaskFolderCollection[8] -> ITaskFolder (recursivo) -->
+  <circle class="dot-dash" cx="250" cy="285" r="2.2" />
+  <polyline class="ptr-dash" points="250,285 224,285 224,108 249,108" marker-end="url(#arrow-dash)" />
+  <text class="lbl" x="166" y="281">recursivo</text>
+
+  <!-- IRegisteredTaskCollection[8] -> IRegisteredTask -->
+  <circle class="dot" cx="685" cy="149" r="2.2" />
+  <line class="ptr" x1="685" y1="149" x2="729" y2="149" marker-end="url(#arrow)" />
+
+  <!-- IRegisteredTask[19] -> ITaskDefinition -->
+  <circle class="dot" cx="930" cy="221" r="2.2" />
+  <polyline class="ptr" points="930,221 952,221 952,108 974,108" marker-end="url(#arrow)" />
+
+  <!-- ==================== FAN-OUT BUS: ITaskDefinition -> 5 BRANCHES (0 crossings) ==================== -->
+
+  <!-- [7] get_RegistrationInfo -> Col 5 (x=1181) -->
+  <circle class="dot" cx="1195" cy="131" r="2.2" />
+  <polyline class="ptr" points="1195,131 1255,131 1255,360 1181,360 1181,384" marker-end="url(#arrow)" />
+
+  <!-- [9] get_Triggers -> Col 4 (x=965) -->
+  <circle class="dot" cx="1195" cy="149" r="2.2" />
+  <polyline class="ptr" points="1195,149 1245,149 1245,352 965,352 965,384" marker-end="url(#arrow)" />
+
+  <!-- [11] get_Settings -> Col 3 (x=760) -->
+  <circle class="dot" cx="1195" cy="167" r="2.2" />
+  <polyline class="ptr" points="1195,167 1235,167 1235,344 760,344 760,384" marker-end="url(#arrow)" />
+
+  <!-- [15] get_Principal -> Col 2 (x=560) -->
+  <circle class="dot" cx="1195" cy="185" r="2.2" />
+  <polyline class="ptr" points="1195,185 1225,185 1225,336 560,336 560,384" marker-end="url(#arrow)" />
+
+  <!-- [17] get_Actions -> Col 1 (x=235) -->
+  <circle class="dot" cx="1195" cy="203" r="2.2" />
+  <polyline class="ptr" points="1195,203 1215,203 1215,328 235,328 235,384" marker-end="url(#arrow)" />
+
+  <!-- ==================== ROW 2+: TASK DEFINITION BRANCHES ==================== -->
+
+  <!-- COL 1: Actions -->
+  <g transform="translate(140,385)">
+    <rect class="box" width="190" height="84" rx="2" />
+    <rect class="hdr" width="190" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IActionCollection</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Count()</text>
+    <text class="slot" x="10" y="57">[8]</text><text class="meth-ptr" x="40" y="57">get_Item(i)</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <circle class="dot" cx="330" cy="438" r="2.2" />
+  <polyline class="ptr" points="330,438 350,438 350,517 331,517" marker-end="url(#arrow)" />
+
+  <g transform="translate(140,505)">
+    <rect class="box" width="190" height="84" rx="2" />
+    <rect class="hdr" width="190" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IAction</text>
+    <text class="slot" x="10" y="39">[9]</text><text class="meth" x="40" y="39">get_Type()</text>
+    <text class="slot" x="10" y="57">[0]</text><text class="meth-ptr" x="40" y="57">QueryInterface(IID)</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- QueryInterface -> IExecAction -->
+  <circle class="dot-dash" cx="140" cy="558" r="2.2" />
+  <polyline class="ptr-dash" points="140,558 127,558 127,634" marker-end="url(#arrow-dash)" />
+  <text class="lbl" x="34" y="624">IID_IEXEC_ACTION</text>
+
+  <!-- QueryInterface -> IComHandlerAction -->
+  <circle class="dot-dash" cx="330" cy="558" r="2.2" />
+  <polyline class="ptr-dash" points="330,558 342,558 342,634" marker-end="url(#arrow-dash)" />
+  <text class="lbl" x="349" y="624">IID_ICOM_HANDLER</text>
+
+  <g transform="translate(30,635)">
+    <rect class="box" width="195" height="102" rx="2" />
+    <rect class="hdr" width="195" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IExecAction</text>
+    <text class="slot" x="10" y="39">[10]</text><text class="meth" x="40" y="39">get_Path()</text>
+    <text class="slot" x="10" y="57">[12]</text><text class="meth" x="40" y="57">get_Arguments()</text>
+    <text class="slot" x="10" y="75">[14]</text><text class="meth" x="40" y="75">get_WorkingDir()</text>
+    <text class="slot" x="10" y="93">[2]</text><text class="meth" x="40" y="93">Release()</text>
+  </g>
+
+  <g transform="translate(245,635)">
+    <rect class="box" width="195" height="84" rx="2" />
+    <rect class="hdr" width="195" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IComHandlerAction</text>
+    <text class="slot" x="10" y="39">[10]</text><text class="meth" x="40" y="39">get_ClassId()</text>
+    <text class="slot" x="10" y="57">[12]</text><text class="meth" x="40" y="57">get_Data()</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- COL 2: Principal -->
+  <g transform="translate(468,385)">
+    <rect class="box" width="184" height="120" rx="2" />
+    <rect class="hdr" width="184" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IPrincipal</text>
+    <text class="slot" x="10" y="39">[11]</text><text class="meth" x="40" y="39">get_UserId()</text>
+    <text class="slot" x="10" y="57">[13]</text><text class="meth" x="40" y="57">get_LogonType()</text>
+    <text class="slot" x="10" y="75">[15]</text><text class="meth" x="40" y="75">get_GroupId()</text>
+    <text class="slot" x="10" y="93">[17]</text><text class="meth" x="40" y="93">get_RunLevel()</text>
+    <text class="slot" x="10" y="111">[2]</text><text class="meth" x="40" y="111">Release()</text>
+  </g>
+
+  <!-- COL 3: Settings -->
+  <g transform="translate(678,385)">
+    <rect class="box" width="164" height="66" rx="2" />
+    <rect class="hdr" width="164" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITaskSettings</text>
+    <text class="slot" x="10" y="39">[37]</text><text class="meth" x="40" y="39">get_Hidden()</text>
+    <text class="slot" x="10" y="57">[2]</text><text class="meth" x="40" y="57">Release()</text>
+  </g>
+
+  <!-- COL 4: Triggers -->
+  <g transform="translate(868,385)">
+    <rect class="box" width="194" height="84" rx="2" />
+    <rect class="hdr" width="194" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITriggerCollection</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Count()</text>
+    <text class="slot" x="10" y="57">[8]</text><text class="meth-ptr" x="40" y="57">get_Item(i)</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <circle class="dot" cx="1062" cy="438" r="2.2" />
+  <polyline class="ptr" points="1062,438 1080,438 1080,517 1063,517" marker-end="url(#arrow)" />
+
+  <g transform="translate(868,505)">
+    <rect class="box" width="194" height="138" rx="2" />
+    <rect class="hdr" width="194" height="24" rx="2" />
+    <text class="iface" x="10" y="16">ITrigger</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Type()</text>
+    <text class="slot" x="10" y="57">[10]</text><text class="meth-ptr" x="40" y="57">get_Repetition()</text>
+    <text class="slot" x="10" y="75">[14]</text><text class="meth" x="40" y="75">get_StartBoundary()</text>
+    <text class="slot" x="10" y="93">[16]</text><text class="meth" x="40" y="93">get_EndBoundary()</text>
+    <text class="slot" x="10" y="111">[18]</text><text class="meth" x="40" y="111">get_Enabled()</text>
+    <text class="slot" x="10" y="129">[2]</text><text class="meth" x="40" y="129">Release()</text>
+  </g>
+
+  <circle class="dot" cx="1062" cy="558" r="2.2" />
+  <polyline class="ptr" points="1062,558 1080,558 1080,687 1063,687" marker-end="url(#arrow)" />
+
+  <g transform="translate(868,675)">
+    <rect class="box" width="194" height="84" rx="2" />
+    <rect class="hdr" width="194" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IRepetitionPattern</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Interval()</text>
+    <text class="slot" x="10" y="57">[9]</text><text class="meth" x="40" y="57">get_Duration()</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+  <!-- COL 5: RegistrationInfo -->
+  <g transform="translate(1092,385)">
+    <rect class="box" width="178" height="84" rx="2" />
+    <rect class="hdr" width="178" height="24" rx="2" />
+    <text class="iface" x="10" y="16">IRegistrationInfo</text>
+    <text class="slot" x="10" y="39">[7]</text><text class="meth" x="40" y="39">get_Description()</text>
+    <text class="slot" x="10" y="57">[9]</text><text class="meth" x="40" y="57">get_Author()</text>
+    <text class="slot" x="10" y="75">[2]</text><text class="meth" x="40" y="75">Release()</text>
+  </g>
+
+</svg>

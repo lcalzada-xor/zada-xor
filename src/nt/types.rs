@@ -48,6 +48,26 @@ pub struct GUID { // GUID Es el identificador único global (UUID) utilizado en 
     pub Data4: [u8; 8],
 }
 
+impl std::fmt::Display for GUID {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{{{:08X}-{:04X}-{:04X}-{:02X}{:02X}-{:02X}{:02X}{:02X}{:02X}{:02X}{:02X}}}",
+            self.Data1,
+            self.Data2,
+            self.Data3,
+            self.Data4[0],
+            self.Data4[1],
+            self.Data4[2],
+            self.Data4[3],
+            self.Data4[4],
+            self.Data4[5],
+            self.Data4[6],
+            self.Data4[7],
+        )
+    }
+}
+
 pub type CLSID = GUID; // CLSID (Class Identifier) es un identificador único global (GUID) utilizado en COM para identificar de manera única una clase de objeto COM.
 pub type IID = GUID; // IID (Interface Identifier) es un identificador único global (GUID) utilizado en COM para identificar de manera única una interfaz QUE ES basicamente un conjunto de métodos que un objeto COM puede implementar.
 pub type REFCLSID = *const IID;

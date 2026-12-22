@@ -78,7 +78,7 @@ pub fn get_scheduled_tasks() -> Result<Vec<ScheduledTask>, String> {
     );
 
     let reserved_lpvoid: LPVOID = std::ptr::null_mut();
-    let dw_co_init: DWORD = COINIT_MULTITHREADED;
+    let dw_co_init: DWORD = COINIT_MULTITHREADED; //flag para inicializar com como daemon
 
     let needs_uninit = match co_initialize_ex(reserved_lpvoid, dw_co_init) {
         Ok(ComInitStatus::AlreadyInitialized) => {

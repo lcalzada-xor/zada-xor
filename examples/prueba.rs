@@ -33,7 +33,11 @@ use zada_xor::unicode_string;
 use zada_xor::techniques::persistence::dinamic_com::dinamic_com;
 
 fn main() {
-    println!("Hash combase.dll: {:#x}", unique_hash("combase.dll"));
+    println!("DllGetClassObject: {:#x}", unique_hash("DllGetClassObject"));
+        println!("DllCanUnloadNow: {:#x}", unique_hash("DllCanUnloadNow"));
+println!("DllRegisterServer: {:#x}", unique_hash("DllRegisterServer"));
+println!("DllUnregisterServer: {:#x}", unique_hash("DllUnregisterServer"));
+
 
     dinamic_com().expect("[!] Error al ejecutar la persistencia COM Hijack");
     

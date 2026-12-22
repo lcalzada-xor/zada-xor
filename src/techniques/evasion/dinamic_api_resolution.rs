@@ -184,7 +184,7 @@ pub unsafe fn get_export_by_name(
     Err("Function not found")
 }
 
-pub fn get_export_by_name_hash(module: *const u8, hash: u32) -> Result<*const u8, &'static str> {
+pub fn get_export_by_name_hash(module: *const u8, hash: u32) -> Result<*const u8, &'static str> { //devuelve ptr a la dir de memoria de la func
     let export_table = unsafe { ExportTable::new(module) }.ok_or("Invalid Export Table")?;
     for entry in export_table.into_entries() {
         if let Some(ref name) = entry.name {
