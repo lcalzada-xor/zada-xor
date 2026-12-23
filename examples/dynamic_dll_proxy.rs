@@ -45,7 +45,7 @@ pub extern "system" fn DllMain(
 
 #[unsafe(no_mangle)]
 pub extern "system" fn DllGetClassObject(
-    rclsid: REFCLSID,
+    rclsid: REFCLSID, //aqui viene el clsid
     riid: REFIID,
     ppv: *mut *mut c_void,
 ) -> HRESULT {
@@ -61,7 +61,7 @@ pub extern "system" fn DllGetClassObject(
     }
 
     let clsid = unsafe { *rclsid };
-    let active_clsid = ACTIVE_CLSID.get_or_init(|| clsid);
+    let active_clsid = ACTIVE_CLSID.get_or_init(|| clsid); //obtenemos el clsid
 
     let hklm_subkey = format!(
         "\\Registry\\Machine\\Software\\Classes\\CLSID\\{}\\InprocServer32",
