@@ -216,7 +216,9 @@ pub fn get_scheduled_tasks() -> Result<Vec<ScheduledTask>, String> {
 
 #[cfg(target_arch = "x86_64")]
 fn enumerate_folder(task_folder: &mut ITaskFolder, out: &mut Vec<ScheduledTask>) {
+    #[cfg(debug_assertions)]
     let mut folder_path_bstr: *mut u16 = std::ptr::null_mut();
+    #[cfg(debug_assertions)]
     let folder_path = match task_folder.get_path(&mut folder_path_bstr) { //pillamos el path de la carpeta a explorar de sched tasks
         Ok(0) if !folder_path_bstr.is_null() => unsafe { read_bstr_lossy(folder_path_bstr) },
         _ => String::from("\\"),
@@ -331,13 +333,13 @@ fn enumerate_folder(task_folder: &mut ITaskFolder, out: &mut Vec<ScheduledTask>)
             }
             let _ = task_collection.release(); //liberamos todas las tasks para no tener memory leak
         }
-        Ok(hr) => {
+        Ok(_hr) => {
             #[cfg(debug_assertions)]
-            println!("[!] ITaskFolder::GetTasks({}) HRESULT: {:#x}", folder_path, hr);
+            println!("[!] ITaskFolder::GetTasks({}) HRESULT: {:#x}", folder_path, _hr);
         }
-        Err(e) => {
+        Err(_e) => {
             #[cfg(debug_assertions)]
-            println!("[!] ITaskFolder::GetTasks({}) error: {}", folder_path, e);
+            println!("[!] ITaskFolder::GetTasks({}) error: {}", folder_path, _e);
         }
     }
 
