@@ -30,11 +30,11 @@ pub fn schedtask_trigger_filter(sched_task: ScheduledTask) -> bool {
         {
             return true;
         }
-        if trigger.enabled && trigger.repetition_interval != "" && trigger.repetition_duration != ""
-        {
+        //if trigger.enabled && trigger.repetition_interval != "" && trigger.repetition_duration != ""
+        //{
             //esto molaria ajustarlo en el futuro
-            return true;
-        }
+          //  return true;
+        //}
     }
     return false;
 }
