@@ -233,10 +233,6 @@ fn enumerate_folder(task_folder: &mut ITaskFolder, out: &mut Vec<ScheduledTask>)
             let mut count: LONG = 0;
 
             if let Ok(0) = task_collection.get_count(&mut count) { //vemos cuantas tareas hay en esa carpeta
-                #[cfg(debug_assertions)]
-                if count > 0 {
-                    println!("[+] Carpeta {} ({} tareas):", folder_path, count);
-                }
 
                 for i in 1..=count { //recorremos carpeta
                     let mut idx = VARIANT::empty();
@@ -303,11 +299,6 @@ fn enumerate_folder(task_folder: &mut ITaskFolder, out: &mut Vec<ScheduledTask>)
                                 }
                             }
 
-                            #[cfg(debug_assertions)]
-                            println!(
-                                "  - [{}] {} (state={}, enabled={}, hidden={}, user={}, triggers={:?}, actions={:?})",
-                                i, name, state, enabled, hidden, user_id, triggers, actions
-                            );
 
                             out.push(ScheduledTask {
                                 name,
